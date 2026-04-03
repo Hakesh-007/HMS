@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HMS - Hospital Management System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+/* Modern Auth Container */
+.auth-container {
+    width: 420px;
+    margin: 100px auto;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 32px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: slideUp 0.6s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-container h2 {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px 16px;
+    margin-top: 12px;
+    border-radius: 16px;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus, select:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-1px);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 16px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(102, 126, 234, 0.4);
+}
+
+/* Modern Top Navigation */
+.topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 32px;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.topnav h3 {
+    font-size: 22px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nav-buttons button {
+    width: auto;
+    padding: 10px 20px;
+    margin: 0;
+    background: transparent;
+    color: #4a5568;
+    font-weight: 500;
+    border-radius: 40px;
+    transition: all 0.3s ease;
+}
+
+.nav-buttons button:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Main Content */
+.main {
+    margin-top: 80px;
+    padding: 32px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Modern Cards */
+.card {
+    background: white;
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #2d3748;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.stat-icon i {
+    font-size: 28px;
+    color: white;
+}
+
+.stat-card h3 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #667eea;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+}
+
+th {
+    background: #f7fafc;
+    color: #2d3748;
+    padding: 16px;
+    font-weight: 600;
+    font-size: 14px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #4a5568;
+}
+
+tr:hover td {
+    background: #f7fafc;
+}
+
+/* Buttons inside tables */
+table button {
+    width: auto;
+    padding: 6px 16px;
+    margin: 0;
+    background: #fc8181;
+    font-size: 13px;
+    border-radius: 10px;
+}
+
+table button:hover {
+    background: #f56565;
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.quick-actions button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 16px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Badges */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-available {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.status-unavailable {
+    background: #fed7d7;
+    color: #742a2a;
+}
+
+/* Page Transitions */
+.page {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero Banner */
+.hero-banner {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 28px;
+}
+
+.hero-banner h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.hero-banner p {
+    opacity: 0.95;
+    font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .topnav {
+        padding: 12px 16px;
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .main {
+        padding: 16px;
+        margin-top: 100px;
+    }
+    
+    .auth-container {
+        width: 90%;
+        margin: 40px auto;
+        padding: 24px;
+    }
+    
+    .nav-buttons {
+        justify-content: center;
+    }
+    
+    table {
+        font-size: 12px;
+    }
+    
+    th, td {
+        padding: 10px;
+    }
+}
+
+/* Input groups */
+.input-group {
+    position: relative;
+    margin-top: 12px;
+}
+
+.input-group i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0aec0;
+}
+
+.input-group input,
+.input-group select {
+    padding-left: 45px;
+}
+
+/* Toast message style */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #48bb78;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    animation: slideInRight 0.3s ease;
+    z-index: 2000;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="auth-container">
+    <i class="fas fa-hospital-user" style="font-size: 48px; display: block; text-align: center; margin-bottom: 20px; color: #667eea;"></i>
+    <h2>Welcome Back</h2>
+    <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input id="loginUser" placeholder="Username">
+    </div>
+    <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input id="loginPass" type="password" placeholder="Password">
+    </div>
+    <button onclick="login()">Sign In</button>
+    <button onclick="showSignup()" style="background: transparent; color: #667eea; border: 2px solid #667eea;">Create Account</button>
+    <p id="loginMsg" style="color: #fc8181; text-align: center; margin-top: 16px; font-size: 14px;"></p>
+</div>
+
+<!-- SIGNUP -->
+<div id="signupPage" class="auth-container" style="display:none">
+    <i class="fas fa-user-plus" style="font-size: 48px; display: block; text-align: center; margin-bottom: 20px; color: #667eea;"></i>
+    <h2>Create Account</h2>
+    <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input id="signupUser" placeholder="Username">
+    </div>
+    <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input id="signupPass" type="password" placeholder="Password">
+    </div>
+    <button onclick="signup()">Sign Up</button>
+    <button onclick="showLogin()" style="background: transparent; color: #667eea; border: 2px solid #667eea;">Back to Login</button>
+    <p id="signupMsg" style="text-align: center; margin-top: 16px; font-size: 14px;"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none">
+    <div class="topnav">
+        <h3><i class="fas fa-hospital"></i> Hospital Management System </h3>
+        <div class="nav-buttons">
+            <button onclick="showPage('home')"><i class="fas fa-chart-line"></i> Dashboard</button>
+            <button onclick="showPage('appointment')"><i class="fas fa-calendar-check"></i> Appointments</button>
+            <button onclick="showPage('history')"><i class="fas fa-notes-medical"></i> History</button>
+            <button onclick="showPage('lab')"><i class="fas fa-flask"></i> Lab</button>
+            <button onclick="showPage('billing')"><i class="fas fa-rupee-sign"></i> Billing</button>
+            <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </div>
+
+    <div class="main">
+        <div id="home" class="page active">
+            <!-- Stats Overview -->
+            <div class="stats-grid" id="statsOverview">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <h3 id="statPatients">0</h3>
+                    <p>Total Patients</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar"></i></div>
+                    <h3 id="statAppointments">0</h3>
+                    <p>Appointments</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3 id="statRevenue">₹0</h3>
+                    <p>Total Revenue</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+                    <h3 id="statDoctors">0</h3>
+                    <p>Active Doctors</p>
+                </div>
+            </div>
+
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <h2><i class="fas fa-stethoscope"></i> Hospital Reception Desk</h2>
+                <p>Register patients, manage walk-ins, and guide them to doctors quickly and efficiently.</p>
+            </div>
+
+            <!-- Patient Check-In -->
+            <div class="card">
+                <h3><i class="fas fa-user-check"></i> Patient Check-In</h3>
+                <div style="display: grid; gap: 16px;">
+                    <input id="walkName" placeholder="Patient Name">
+                    <select id="walkDept">
+                        <option value="">Select Department</option>
+                        <option>Cardiology <i class="fas fa-heart"></i></option>
+                        <option>Neurology</option>
+                        <option>Orthopedics</option>
+                        <option>General</option>
+                    </select>
+                    <button onclick="addWalkIn()"><i class="fas fa-check-circle"></i> Register Patient</button>
+                </div>
+            </div>
+
+            <!-- Waiting Queue & Doctors -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 28px;">
+                <div class="card">
+                    <h3><i class="fas fa-hourglass-half"></i> Waiting Queue</h3>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr><th>Token</th><th>Patient</th><th>Department</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="queueTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-user-md"></i> Doctor Availability</h3>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr><th>Doctor</th><th>Department</th><th>Status</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="doctorAvailabilityTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                <div class="quick-actions">
+                    <button onclick="showPage('appointment')"><i class="fas fa-plus-circle"></i> New Appointment</button>
+                    <button onclick="showPage('history')"><i class="fas fa-notes-medical"></i> Add Record</button>
+                    <button onclick="showPage('billing')"><i class="fas fa-file-invoice"></i> Create Bill</button>
+                    <button onclick="showPage('lab')"><i class="fas fa-microscope"></i> Lab Entry</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- APPOINTMENT -->
+        <div id="appointment" class="page">
+            <div class="card">
+                <h3><i class="fas fa-calendar-plus"></i> Book Appointment</h3>
+                <div style="display: grid; gap: 16px;">
+                    <input id="pname" placeholder="Patient Name">
+                    <select id="sector" onchange="updateDoctors()">
+                        <option value="">Select Department</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="General">General</option>
+                    </select>
+                    <select id="doctor">
+                        <option value="">Select Doctor</option>
+                    </select>
+                    <input id="time" type="time">
+                    <input id="date" type="date">
+                    <button onclick="addAppointment()"><i class="fas fa-save"></i> Book Appointment</button>
+                </div>
+                
+                <h3 style="margin-top: 32px;"><i class="fas fa-list"></i> Scheduled Appointments</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Patient</th><th>Dept</th><th>Doctor</th><th>Date</th><th>Time</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="appointmentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- PATIENT HISTORY -->
+        <div id="history" class="page">
+            <div class="card">
+                <h3><i class="fas fa-notes-medical"></i> Medical History</h3>
+                <div style="display: grid; gap: 16px;">
+                    <input id="hname" placeholder="Patient Name">
+                    <input id="diagnosis" placeholder="Diagnosis">
+                    <input id="treatment" placeholder="Treatment">
+                    <button onclick="addHistory()"><i class="fas fa-save"></i> Save Record</button>
+                </div>
+                
+                <h3 style="margin-top: 32px;"><i class="fas fa-database"></i> Medical Records</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Name</th><th>Diagnosis</th><th>Treatment</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="historyTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- LAB / PHARMACY -->
+        <div id="lab" class="page">
+            <div class="card">
+                <h3><i class="fas fa-flask"></i> Lab & Pharmacy</h3>
+                <div style="display: grid; gap: 16px;">
+                    <input id="lname" placeholder="Patient Name">
+                    <input id="test" placeholder="Test / Medicine">
+                    <button onclick="addLab()"><i class="fas fa-plus-circle"></i> Add Record</button>
+                </div>
+                
+                <h3 style="margin-top: 32px;"><i class="fas fa-list"></i> Lab Records</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Patient</th><th>Test / Medicine</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="labTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- BILLING -->
+        <div id="billing" class="page">
+            <div class="card">
+                <h3><i class="fas fa-rupee-sign"></i> Billing (Indian Rupee)</h3>
+                
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 24px; border-radius: 20px; margin-bottom: 24px;">
+                    <h4 style="color: white; margin-bottom: 20px;"><i class="fas fa-file-invoice"></i> Generate New Bill</h4>
+                    <input id="bname" placeholder="Patient Name" style="margin-bottom: 12px;">
+                    <div style="position: relative;">
+                        <span style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #667eea; font-weight: bold;">₹</span>
+                        <input id="amount" type="number" placeholder="Amount" style="padding-left: 40px;">
+                    </div>
+                    <button onclick="addBill()" style="margin-top: 16px; background: white; color: #667eea;"><i class="fas fa-download"></i> Generate Bill</button>
+                </div>
+                
+                <div style="background: #f0fff4; padding: 20px; border-radius: 20px; border-left: 4px solid #48bb78; margin-bottom: 24px;">
+                    <h4 style="color: #22543d;"><i class="fas fa-chart-line"></i> Today's Summary</h4>
+                    <p><strong>Total Bills:</strong> <span id="totalBills">0</span></p>
+                    <p><strong>Total Revenue:</strong> <span id="totalRevenue" style="color: #48bb78; font-weight: bold;">₹0</span></p>
+                </div>
+                
+                <h3><i class="fas fa-history"></i> Billing Records</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Patient</th><th>Amount</th><th>Date</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="billTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Initialize localStorage data on first load
+function initializeStorage() {
+    const storageItems = ['users', 'appointments', 'bills', 'history', 'lab', 'queue'];
+    storageItems.forEach(item => {
+        if (!localStorage.getItem(item)) {
+            localStorage.setItem(item, JSON.stringify([]));
+        }
+    });
+}
+
+// AUTH FUNCTIONS
+function showSignup() {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('signupPage').style.display = 'block';
+}
+
+function showLogin() {
+    document.getElementById('signupPage').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'block';
+}
+
+function signup() {
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    let u = document.getElementById('signupUser').value.trim();
+    let p = document.getElementById('signupPass').value.trim();
+    
+    if (!u || !p) {
+        document.getElementById('signupMsg').innerText = 'Please fill all fields';
+        document.getElementById('signupMsg').style.color = 'red';
+        return;
+    }
+    
+    if (users.find(x => x.u === u)) {
+        document.getElementById('signupMsg').innerText = 'User already exists';
+        document.getElementById('signupMsg').style.color = 'red';
+        return;
+    }
+    
+    users.push({u, p});
+    localStorage.setItem('users', JSON.stringify(users));
+    document.getElementById('signupMsg').innerHTML = '<i class="fas fa-check-circle"></i> Account created!';
+    document.getElementById('signupMsg').style.color = 'green';
+    
+    setTimeout(() => showLogin(), 1000);
+}
+
+function login() {
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    let u = document.getElementById('loginUser').value.trim();
+    let p = document.getElementById('loginPass').value.trim();
+    
+    if (users.find(x => x.u === u && x.p === p)) {
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        loadAll();
+    } else {
+        document.getElementById('loginMsg').innerText = 'Invalid credentials';
+    }
+}
+
+function logout() {
+    location.reload();
+}
+
+function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    
+    if (id === 'appointment') loadAppointments();
+    if (id === 'history') loadHistory();
+    if (id === 'lab') loadLab();
+    if (id === 'billing') {
+        loadBills();
+        updateBillingSummary();
+    }
+    updateStats();
+}
+
+// DOCTOR DATA
+const doctorData = {
+    Cardiology: ['Dr. Muthu', 'Dr. Ganesh', 'Dr. Rajesh', 'Dr. Naresh'],
+    Neurology: ['Dr. Logesh', 'Dr. Naveen', 'Dr. Suresh', 'Dr. Dhinesh'],
+    Orthopedics: ['Dr. Harish', 'Dr. Praveen', 'Dr. Sufiyan', 'Dr. Rudhiran'],
+    General: ['Dr. Hakesh', 'Dr. Sherya', 'Dr. Maran', 'Dr. Hema']
+};
+
+function getAllDoctors() {
+    let all = [];
+    Object.keys(doctorData).forEach(dept => {
+        doctorData[dept].forEach(doc => {
+            all.push({name: doc, dept: dept, status: 'Available'});
+        });
+    });
+    return all;
+}
+
+function loadDoctorAvailability() {
+    let stored = JSON.parse(localStorage.getItem('doctorAvailability'));
+    if (!stored) {
+        stored = getAllDoctors();
+        localStorage.setItem('doctorAvailability', JSON.stringify(stored));
+    }
+
+    const table = document.getElementById('doctorAvailabilityTable');
+    if (!table) return;
+
+    table.innerHTML = '';
+    stored.forEach((d, i) => {
+        table.innerHTML += `<tr>
+            <td>${d.name}</td>
+            <td>${d.dept}</td>
+            <td><span class="status-badge ${d.status === 'Available' ? 'status-available' : 'status-unavailable'}">${d.status}</span></td>
+            <td><button onclick="toggleDoctor(${i})"><i class="fas fa-sync-alt"></i> Toggle</button></td>
+        </tr>`;
+    });
+}
+
+function toggleDoctor(index) {
+    let data = JSON.parse(localStorage.getItem('doctorAvailability')) || [];
+    data[index].status = data[index].status === 'Available' ? 'Unavailable' : 'Available';
+    localStorage.setItem('doctorAvailability', JSON.stringify(data));
+    loadDoctorAvailability();
+    updateStats();
+}
+
+function updateDoctors() {
+    const doctorSelect = document.getElementById('doctor');
+    const sectorVal = document.getElementById('sector').value;
+    doctorSelect.innerHTML = '<option value="">Select Doctor</option>';
+    
+    if (sectorVal && doctorData[sectorVal]) {
+        doctorData[sectorVal].forEach(d => {
+            doctorSelect.innerHTML += `<option>${d}</option>`;
+        });
+    }
+}
+
+// APPOINTMENTS
+function addAppointment() {
+    const pname = document.getElementById('pname').value.trim();
+    const sector = document.getElementById('sector').value;
+    const doctor = document.getElementById('doctor').value;
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+
+    if (!pname || !sector || !doctor || !date || !time) {
+        alert('Please fill all fields');
+        return;
+    }
+
+    let data = JSON.parse(localStorage.getItem('appointments')) || [];
+    data.push({pname, sector, doctor, date, time});
+    localStorage.setItem('appointments', JSON.stringify(data));
+    
+    document.getElementById('pname').value = '';
+    document.getElementById('sector').value = '';
+    document.getElementById('doctor').innerHTML = '<option value="">Select Doctor</option>';
+    document.getElementById('date').value = '';
+    document.getElementById('time').value = '';
+    
+    loadAppointments();
+    updateStats();
+    showToast('Appointment booked successfully!');
+}
+
+function loadAppointments() {
+    let data = JSON.parse(localStorage.getItem('appointments')) || [];
+    const table = document.getElementById('appointmentTable');
+    table.innerHTML = '';
+
+    data.forEach((a, i) => {
+        table.innerHTML += `<tr>
+            <td>${a.pname}</td>
+            <td>${a.sector}</td>
+            <td>${a.doctor}</td>
+            <td>${a.date}</td>
+            <td>${a.time}</td>
+            <td><button onclick="deleteAppointment(${i})"><i class="fas fa-trash"></i> Delete</button></td>
+        </tr>`;
+    });
+}
+
+function deleteAppointment(i) {
+    let data = JSON.parse(localStorage.getItem('appointments')) || [];
+    data.splice(i, 1);
+    localStorage.setItem('appointments', JSON.stringify(data));
+    loadAppointments();
+    updateStats();
+}
+
+// PATIENT HISTORY
+function addHistory() {
+    const name = document.getElementById('hname').value.trim();
+    const diagnosis = document.getElementById('diagnosis').value.trim();
+    const treatment = document.getElementById('treatment').value.trim();
+
+    if (!name || !diagnosis || !treatment) {
+        alert('Please fill all fields');
+        return;
+    }
+
+    let data = JSON.parse(localStorage.getItem('history')) || [];
+    data.push({name, diagnosis, treatment});
+    localStorage.setItem('history', JSON.stringify(data));
+    
+    document.getElementById('hname').value = '';
+    document.getElementById('diagnosis').value = '';
+    document.getElementById('treatment').value = '';
+    
+    loadHistory();
+    updateStats();
+    showToast('Medical record saved!');
+}
+
+function loadHistory() {
+    let data = JSON.parse(localStorage.getItem('history')) || [];
+    const table = document.getElementById('historyTable');
+    table.innerHTML = '';
+
+    data.forEach((h, i) => {
+        table.innerHTML += `<tr>
+            <td>${h.name}</td>
+            <td>${h.diagnosis}</td>
+            <td>${h.treatment}</td>
+            <td><button onclick="deleteHistory(${i})"><i class="fas fa-trash"></i> Delete</button></td>
+        </tr>`;
+    });
+}
+
+function deleteHistory(i) {
+    let data = JSON.parse(localStorage.getItem('history')) || [];
+    data.splice(i, 1);
+    localStorage.setItem('history', JSON.stringify(data));
+    loadHistory();
+    updateStats();
+}
+
+// LAB/PHARMACY
+function addLab() {
+    const name = document.getElementById('lname').value.trim();
+    const test = document.getElementById('test').value.trim();
+
+    if (!name || !test) {
+        alert('Please fill all fields');
+        return;
+    }
+
+    let data = JSON.parse(localStorage.getItem('lab')) || [];
+    data.push({name, test});
+    localStorage.setItem('lab', JSON.stringify(data));
+    
+    document.getElementById('lname').value = '';
+    document.getElementById('test').value = '';
+    
+    loadLab();
+    showToast('Lab record added!');
+}
+
+function loadLab() {
+    let data = JSON.parse(localStorage.getItem('lab')) || [];
+    const table = document.getElementById('labTable');
+    table.innerHTML = '';
+
+    data.forEach((l, i) => {
+        table.innerHTML += `<tr>
+            <td>${l.name}</td>
+            <td>${l.test}</td>
+            <td><button onclick="deleteLab(${i})"><i class="fas fa-trash"></i> Delete</button></td>
+        </tr>`;
+    });
+}
+
+function deleteLab(i) {
+    let data = JSON.parse(localStorage.getItem('lab')) || [];
+    data.splice(i, 1);
+    localStorage.setItem('lab', JSON.stringify(data));
+    loadLab();
+}
+
+// BILLING FUNCTIONS
+function formatIndianRupee(amount) {
+    if (!amount && amount !== 0) return '₹0';
+    amount = parseFloat(amount);
+    if (isNaN(amount)) return '₹0';
+    
+    const sign = amount < 0 ? '-' : '';
+    amount = Math.abs(amount);
+    const parts = amount.toFixed(2).split('.');
+    let integerPart = parts[0];
+    const decimalPart = parts[1];
+    
+    if (integerPart.length > 3) {
+        const lastThree = integerPart.slice(-3);
+        const otherNumbers = integerPart.slice(0, -3);
+        if (otherNumbers.length > 0) {
+            const formattedOther = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+            integerPart = formattedOther + ',' + lastThree;
+        }
+    }
+    
+    let formatted = sign + '₹' + integerPart;
+    if (decimalPart !== '00') formatted += '.' + decimalPart;
+    return formatted;
+}
+
+function addBill() {
+    const name = document.getElementById('bname').value.trim();
+    const amount = document.getElementById('amount').value;
+    const today = new Date().toISOString().split('T')[0];
+
+    if (!name || !amount || parseFloat(amount) <= 0) {
+        alert('Please fill valid details');
+        return;
+    }
+
+    let data = JSON.parse(localStorage.getItem('bills')) || [];
+    data.push({name, amount: parseFloat(amount).toFixed(2), date: today});
+    localStorage.setItem('bills', JSON.stringify(data));
+    
+    document.getElementById('bname').value = '';
+    document.getElementById('amount').value = '';
+    
+    loadBills();
+    updateBillingSummary();
+    updateStats();
+    showToast(`Bill of ${formatIndianRupee(amount)} generated!`);
+}
+
+function loadBills() {
+    let data = JSON.parse(localStorage.getItem('bills')) || [];
+    const table = document.getElementById('billTable');
+    table.innerHTML = '';
+
+    data.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    data.forEach((b, i) => {
+        table.innerHTML += `<tr>
+            <td>${b.name}</td>
+            <td><span style="color: #48bb78; font-weight: bold;">${formatIndianRupee(b.amount)}</span></td>
+            <td>${b.date || 'N/A'}</td>
+            <td><button onclick="deleteBill(${i})"><i class="fas fa-trash"></i> Delete</button></td>
+        </tr>`;
+    });
+}
+
+function updateBillingSummary() {
+    let data = JSON.parse(localStorage.getItem('bills')) || [];
+    const totalRevenue = data.reduce((sum, bill) => sum + parseFloat(bill.amount || 0), 0);
+    document.getElementById('totalBills').textContent = data.length;
+    document.getElementById('totalRevenue').innerHTML = formatIndianRupee(totalRevenue);
+}
+
+function deleteBill(i) {
+    let data = JSON.parse(localStorage.getItem('bills')) || [];
+    if (confirm('Delete this bill?')) {
+        data.splice(i, 1);
+        localStorage.setItem('bills', JSON.stringify(data));
+        loadBills();
+        updateBillingSummary();
+        updateStats();
+    }
+}
+
+// RECEPTION QUEUE
+function addWalkIn() {
+    const name = document.getElementById('walkName').value.trim();
+    const dept = document.getElementById('walkDept').value;
+    
+    if (!name || !dept) {
+        alert('Please fill all fields');
+        return;
+    }
+
+    let queue = JSON.parse(localStorage.getItem('queue')) || [];
+    const token = queue.length + 1;
+    queue.push({token, name, dept});
+    localStorage.setItem('queue', JSON.stringify(queue));
+    
+    document.getElementById('walkName').value = '';
+    document.getElementById('walkDept').value = '';
+    
+    loadQueue();
+    updateStats();
+    showToast(`${name} registered with token ${token}`);
+}
+
+function loadQueue() {
+    let queue = JSON.parse(localStorage.getItem('queue')) || [];
+    const table = document.getElementById('queueTable');
+    if (!table) return;
+
+    table.innerHTML = '';
+    queue.forEach((q, i) => {
+        table.innerHTML += `<tr>
+            <td><span style="font-weight: bold; color: #667eea;">#${q.token}</span></td>
+            <td>${q.name}</td>
+            <td>${q.dept}</td>
+            <td><button onclick="servePatient(${i})"><i class="fas fa-stethoscope"></i> Send</button></td>
+        </tr>`;
+    });
+}
+
+function servePatient(index) {
+    let queue = JSON.parse(localStorage.getItem('queue')) || [];
+    const servedPatient = queue[index];
+    
+    let history = JSON.parse(localStorage.getItem('history')) || [];
+    history.push({
+        name: servedPatient.name,
+        diagnosis: "Walk-in consultation",
+        treatment: "General check-up"
+    });
+    localStorage.setItem('history', JSON.stringify(history));
+    
+    queue.splice(index, 1);
+    localStorage.setItem('queue', JSON.stringify(queue));
+    loadQueue();
+    updateStats();
+    showToast(`${servedPatient.name} sent to doctor`);
+}
+
+// STATISTICS
+function updateStats() {
+    const patients = JSON.parse(localStorage.getItem('history')) || [];
+    const appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+    const bills = JSON.parse(localStorage.getItem('bills')) || [];
+    const doctors = JSON.parse(localStorage.getItem('doctorAvailability')) || getAllDoctors();
+    
+    const totalRevenue = bills.reduce((sum, b) => sum + parseFloat(b.amount || 0), 0);
+    const activeDoctors = doctors.filter(d => d.status === 'Available').length;
+    
+    document.getElementById('statPatients').textContent = patients.length;
+    document.getElementById('statAppointments').textContent = appointments.length;
+    document.getElementById('statRevenue').innerHTML = formatIndianRupee(totalRevenue);
+    document.getElementById('statDoctors').textContent = activeDoctors;
+}
+
+// TOAST NOTIFICATION
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// LOAD ALL DATA
+function loadAll() {
+    initializeStorage();
+    loadAppointments();
+    loadBills();
+    loadHistory();
+    loadLab();
+    loadDoctorAvailability();
+    loadQueue();
+    updateBillingSummary();
+    updateStats();
+    
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').value = today;
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    initializeStorage();
+    const today = new Date().toISOString().split('T')[0];
+    const dateInput = document.getElementById('date');
+    if (dateInput) {
+        dateInput.value = today;
+        dateInput.min = today;
+    }
+});
+</script>
+</body>
+</html>
